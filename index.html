@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMK Engineering College Blood Bank</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: url('blood_wallpaper.png') center/cover no-repeat fixed;
+            backdrop-filter: blur(2px);
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: row; /* LANDSCAPE LAYOUT */
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .container {
+            width: 600px; /* WIDER FOR LANDSCAPE */
+            background: rgba(255, 255, 255, 0.85);
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.45);
+            animation: slideDown 1.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 {
+            text-align: center;
+            color: #b30000;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #999;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            transform: scale(1.05);
+            border-color: #b30000;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #b30000;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff1a1a;
+            transform: scale(1.05);
+        }
+
+        .section-title {
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #b30000;
+            text-decoration: underline;
+        }
+
+        .info-box {
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.238);
+            padding: 15px;
+            border-radius: 12px;
+            animation: fadeIn 2s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>RMK Engineering College Blood Bank</h1>
+
+        <!-- USER / ADMIN LOGIN -->
+        <label>Select Login Type</label>
+        <select>
+            <option>User</option>
+            <option>Admin</option>
+        </select>
+
+        <!-- EMAIL ONLY FIELD -->
+        <label>College Email</label>
+        <input type="email" placeholder="example@rmkec.ac.in" required>
+
+        <button class="btn">Login</button>
+
+        <!-- DROPDOWN BLOOD TYPES -->
+        <div class="section-title">Blood Type Selection</div>
+        <label>Available Blood Types</label>
+        <select>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+        </select>
+
+        <!-- CANDIDATE INFORMATION -->
+        <div class="section-title">Sample Donor Data</div>
+        <div class="info-box">
+            <b>Donor 1</b><br>
+            Name: sathish <br>
+            Email: sathish123@gmail.com<br>
+            Address: Chennai<br>
+            Blood Group: O+<br>
+        </div>
+        <div class="info-box">
+            <b>Donor 2</b><br>
+            Name: kumar <br>
+            Email: kumarSK@gmail.com<br>
+            Address: Bangalore<br>
+            Blood Group: AB-<br>
+        </div>
+
+        <!-- COMPATIBILITY INFORMATION -->
+        <div class="section-title">Blood Compatibility Chart</div>
+        <div class="info-box">
+            <ul>
+                <li>O- can donate to all</li>
+                <li>O+ can donate to O+, A+, B+, AB+</li>
+                <li>A+ can donate to A+, AB+</li>
+                <li>B+ can donate to B+, AB+</li>
+                <li>AB+ can receive from all</li>
+                <li>A-, B-, AB- donate only to negative types</li>
+            </ul>
+        </div>
+
+    </div>
+
+</body>
+</html>
